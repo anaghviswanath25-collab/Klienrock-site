@@ -187,31 +187,35 @@ footer {
       <div class="form-card-title">Client Registration</div>
       <div class="form-card-sub">All fields marked * are required.</div>
 
-      <div class="form" id="clientForm">
+      <form class="form" id="clientForm" name="client-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="client-registration" />
+        <p style="display:none">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
         <div class="form-row">
           <div class="field">
-            <label>Your Name *</label>
-            <input type="text" id="name" placeholder="Full name" required />
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" placeholder="Full name" required />
           </div>
           <div class="field">
-            <label>Designation</label>
-            <input type="text" id="designation" placeholder="e.g. Purchase Manager" />
+            <label for="designation">Designation</label>
+            <input type="text" id="designation" name="designation" placeholder="e.g. Purchase Manager" />
           </div>
         </div>
 
         <div class="field">
-          <label>Company / Factory Name *</label>
-          <input type="text" id="company" placeholder="Name of your business or factory" required />
+          <label for="company">Company / Factory Name *</label>
+          <input type="text" id="company" name="company" placeholder="Name of your business or factory" required />
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label>Location *</label>
-            <input type="text" id="location" placeholder="Town or district" required />
+            <label for="location">Location *</label>
+            <input type="text" id="location" name="location" placeholder="Town or district" required />
           </div>
           <div class="field">
-            <label>Industry / Type of Goods</label>
-            <input type="text" id="goods" placeholder="e.g. tiles, fish, cement" />
+            <label for="goods">Industry / Type of Goods</label>
+            <input type="text" id="goods" name="goods" placeholder="e.g. tiles, fish, cement" />
           </div>
         </div>
 
@@ -219,18 +223,18 @@ footer {
 
         <div class="form-row">
           <div class="field">
-            <label>Phone / WhatsApp *</label>
-            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+            <label for="phone">Phone / WhatsApp *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
           </div>
           <div class="field">
-            <label>Email</label>
-            <input type="email" id="email" placeholder="optional" />
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="optional" />
           </div>
         </div>
 
         <div class="field">
-          <label>Preferred way to be contacted *</label>
-          <select id="contactPref">
+          <label for="contactPref">Preferred way to be contacted *</label>
+          <select id="contactPref" name="contact_preference" required>
             <option value="" disabled selected>Select</option>
             <option>WhatsApp</option>
             <option>Phone Call</option>
@@ -242,8 +246,8 @@ footer {
 
         <div class="form-row">
           <div class="field">
-            <label>Approximate shipments per month</label>
-            <select id="frequency">
+            <label for="frequency">Approximate shipments per month</label>
+            <select id="frequency" name="shipment_frequency">
               <option value="" disabled selected>Select range</option>
               <option>1–5 trips</option>
               <option>6–15 trips</option>
@@ -253,8 +257,8 @@ footer {
             </select>
           </div>
           <div class="field">
-            <label>Typical lorry size needed</label>
-            <select id="lorrySize">
+            <label for="lorrySize">Typical lorry size needed</label>
+            <select id="lorrySize" name="lorry_size">
               <option value="" disabled selected>Select</option>
               <option>Small (mini truck / Tata Ace)</option>
               <option>Medium (407 / 14-ft)</option>
@@ -265,21 +269,21 @@ footer {
         </div>
 
         <div class="field">
-          <label>Main routes you need covered</label>
-          <input type="text" id="routes" placeholder="e.g. Thalassery to Kozhikode, Kannur to Manjeri" />
+          <label for="routes">Main routes you need covered</label>
+          <input type="text" id="routes" name="routes" placeholder="e.g. Thalassery to Kozhikode, Kannur to Manjeri" />
           <span class="field-note">Klienrock currently covers the Thalassery–Kannur corridor. List your routes and we'll confirm coverage.</span>
         </div>
 
         <div class="field">
-          <label>Anything else we should know</label>
-          <textarea id="notes" placeholder="Special cargo, cold chain, timing requirements, anything relevant…"></textarea>
+          <label for="notes">Anything else we should know</label>
+          <textarea id="notes" name="notes" placeholder="Special cargo, cold chain, timing requirements, anything relevant…"></textarea>
         </div>
 
         <div class="submit-row">
-          <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Submit Registration</button>
+          <button class="btn-submit" id="submitBtn" type="submit">Submit Registration</button>
           <p class="submit-note">We'll contact you within 48 hours.<br />No spam. No commitment at this stage.</p>
         </div>
-      </div>
+      </form>
 
       <div class="success" id="successMsg">
         <div class="success-icon">✓</div>
@@ -296,21 +300,39 @@ footer {
 </footer>
 
 <script>
-function handleSubmit() {
-  const name = document.getElementById('name').value.trim();
-  const company = document.getElementById('company').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const contactPref = document.getElementById('contactPref').value;
+const clientForm = document.getElementById('clientForm');
+const submitBtn = document.getElementById('submitBtn');
 
-  if (!name || !company || !phone || !contactPref) {
-    alert('Please fill in all required fields (marked *).');
+clientForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!clientForm.checkValidity()) {
+    clientForm.reportValidity();
     return;
   }
 
-  document.getElementById('clientForm').style.display = 'none';
-  const s = document.getElementById('successMsg');
-  s.style.display = 'flex';
-}
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(clientForm)).toString(),
+    });
+
+    if (!response.ok) {
+      throw new Error('Submission failed');
+    }
+
+    clientForm.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'flex';
+  } catch (error) {
+    alert('Sorry, the registration could not be submitted. Please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Registration';
+  }
+});
 </script>
 </body>
 </html>
