@@ -187,31 +187,34 @@ footer {
       <div class="form-card-title">Client Registration</div>
       <div class="form-card-sub">All fields marked * are required.</div>
 
-      <div class="form" id="clientForm">
+      <form class="form" id="clientForm" name="client-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="client-registration" />
+        <p style="display:none"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
         <div class="form-row">
           <div class="field">
             <label>Your Name *</label>
-            <input type="text" id="name" placeholder="Full name" required />
+            <input type="text" id="name" name="name" placeholder="Full name" required />
           </div>
           <div class="field">
             <label>Designation</label>
-            <input type="text" id="designation" placeholder="e.g. Purchase Manager" />
+            <input type="text" id="designation" name="designation" placeholder="e.g. Purchase Manager" />
           </div>
         </div>
 
         <div class="field">
           <label>Company / Factory Name *</label>
-          <input type="text" id="company" placeholder="Name of your business or factory" required />
+          <input type="text" id="company" name="company" placeholder="Name of your business or factory" required />
         </div>
 
         <div class="form-row">
           <div class="field">
             <label>Location *</label>
-            <input type="text" id="location" placeholder="Town or district" required />
+            <input type="text" id="location" name="location" placeholder="Town or district" required />
           </div>
           <div class="field">
             <label>Industry / Type of Goods</label>
-            <input type="text" id="goods" placeholder="e.g. tiles, fish, cement" />
+            <input type="text" id="goods" name="goods" placeholder="e.g. tiles, fish, cement" />
           </div>
         </div>
 
@@ -220,17 +223,17 @@ footer {
         <div class="form-row">
           <div class="field">
             <label>Phone / WhatsApp *</label>
-            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
           </div>
           <div class="field">
             <label>Email</label>
-            <input type="email" id="email" placeholder="optional" />
+            <input type="email" id="email" name="email" placeholder="optional" />
           </div>
         </div>
 
         <div class="field">
           <label>Preferred way to be contacted *</label>
-          <select id="contactPref">
+          <select id="contactPref" name="contact-preference" required>
             <option value="" disabled selected>Select</option>
             <option>WhatsApp</option>
             <option>Phone Call</option>
@@ -243,7 +246,7 @@ footer {
         <div class="form-row">
           <div class="field">
             <label>Approximate shipments per month</label>
-            <select id="frequency">
+            <select id="frequency" name="shipment-frequency">
               <option value="" disabled selected>Select range</option>
               <option>1–5 trips</option>
               <option>6–15 trips</option>
@@ -254,7 +257,7 @@ footer {
           </div>
           <div class="field">
             <label>Typical lorry size needed</label>
-            <select id="lorrySize">
+            <select id="lorrySize" name="lorry-size">
               <option value="" disabled selected>Select</option>
               <option>Small (mini truck / Tata Ace)</option>
               <option>Medium (407 / 14-ft)</option>
@@ -266,20 +269,20 @@ footer {
 
         <div class="field">
           <label>Main routes you need covered</label>
-          <input type="text" id="routes" placeholder="e.g. Thalassery to Kozhikode, Kannur to Manjeri" />
+          <input type="text" id="routes" name="routes" placeholder="e.g. Thalassery to Kozhikode, Kannur to Manjeri" />
           <span class="field-note">Klienrock currently covers the Thalassery–Kannur corridor. List your routes and we'll confirm coverage.</span>
         </div>
 
         <div class="field">
           <label>Anything else we should know</label>
-          <textarea id="notes" placeholder="Special cargo, cold chain, timing requirements, anything relevant…"></textarea>
+          <textarea id="notes" name="notes" placeholder="Special cargo, cold chain, timing requirements, anything relevant…"></textarea>
         </div>
 
         <div class="submit-row">
-          <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Submit Registration</button>
+          <button type="submit" class="btn-submit" id="submitBtn">Submit Registration</button>
           <p class="submit-note">We'll contact you within 48 hours.<br />No spam. No commitment at this stage.</p>
         </div>
-      </div>
+      </form>
 
       <div class="success" id="successMsg">
         <div class="success-icon">✓</div>
@@ -296,21 +299,31 @@ footer {
 </footer>
 
 <script>
-function handleSubmit() {
-  const name = document.getElementById('name').value.trim();
-  const company = document.getElementById('company').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const contactPref = document.getElementById('contactPref').value;
+document.getElementById('clientForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
 
-  if (!name || !company || !phone || !contactPref) {
-    alert('Please fill in all required fields (marked *).');
-    return;
+  try {
+    const response = await fetch(window.location.pathname, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(this)).toString(),
+    });
+
+    if (response.ok) {
+      this.style.display = 'none';
+      const s = document.getElementById('successMsg');
+      s.style.display = 'flex';
+    } else {
+      alert('Something went wrong. Please try again.');
+      btn.disabled = false;
+    }
+  } catch (err) {
+    alert('Something went wrong. Please try again.');
+    btn.disabled = false;
   }
-
-  document.getElementById('clientForm').style.display = 'none';
-  const s = document.getElementById('successMsg');
-  s.style.display = 'flex';
-}
+});
 </script>
 </body>
 </html>
