@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Join as a Driver — Klienrock Logistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #F0EDEA; --stone: #E2DDD8; --ink: #1A1A18; --ink-2: #2E2D2A;
+  --mid: #6B6860; --amber: #C8922A; --amber-d: #A87320;
+  --serif: 'DM Serif Display', serif; --sans: 'DM Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+
+nav {
+  background: var(--ink); border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 60px;
+}
+.nav-back {
+  font-size: 0.8rem; font-weight: 500; color: rgba(240,237,234,0.5);
+  text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+  transition: color 0.18s;
+}
+.nav-back:hover { color: #fff; }
+.nav-wordmark { font-family: var(--serif); font-size: 1.1rem; color: #fff; text-decoration: none; }
+.nav-tag {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--amber);
+  border: 1px solid rgba(200,146,42,0.3); border-radius: 2px; padding: 3px 8px;
+}
+
+/* dark hero strip */
+.hero-strip {
+  background: var(--ink); color: #fff;
+  padding: 4rem 3rem 3.5rem;
+}
+.hero-inner { max-width: 1000px; margin: 0 auto; }
+.eyebrow {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 0.9rem;
+}
+.page-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.1; margin-bottom: 1rem; color: #fff;
+}
+.page-title em { font-style: italic; color: var(--amber); }
+.page-desc {
+  font-size: 0.92rem; color: rgba(240,237,234,0.55); line-height: 1.75;
+  font-weight: 300; max-width: 560px;
+}
+
+/* benefits bar */
+.benefits {
+  background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 1.8rem 3rem;
+}
+.benefits-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.benefit { display: flex; flex-direction: column; gap: 0.3rem; }
+.benefit-head {
+  font-family: var(--serif); font-size: 1rem; color: var(--amber);
+}
+.benefit-body { font-size: 0.77rem; color: rgba(240,237,234,0.5); line-height: 1.5; font-weight: 300; }
+
+/* main body */
+.page {
+  max-width: 1000px; margin: 0 auto;
+  padding: 4.5rem 3rem 6rem;
+  display: grid; grid-template-columns: 1fr 1.15fr; gap: 5rem; align-items: start;
+}
+.left { position: sticky; top: 2rem; }
+.section-label {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 0.8rem;
+}
+.left-title {
+  font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; margin-bottom: 1.2rem;
+}
+.left-body {
+  font-size: 0.88rem; color: var(--mid); line-height: 1.75; font-weight: 300; margin-bottom: 2rem;
+}
+
+.what-happens {
+  background: var(--ink); border-radius: 4px; padding: 1.8rem 1.6rem; color: #fff;
+}
+.wh-title {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 1.2rem;
+}
+.wh-steps { display: flex; flex-direction: column; gap: 1rem; }
+.wh-step { display: flex; gap: 1rem; align-items: flex-start; }
+.wh-num { font-family: var(--serif); font-size: 1.1rem; color: var(--amber); flex-shrink: 0; line-height: 1.3; }
+.wh-text { font-size: 0.83rem; color: rgba(240,237,234,0.65); line-height: 1.6; font-weight: 300; }
+
+/* FORM */
+.form-card {
+  background: #fff; border: 1px solid var(--stone); border-radius: 4px;
+  padding: 2.4rem 2.2rem;
+}
+.form-card-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 0.4rem; }
+.form-card-sub { font-size: 0.82rem; color: var(--mid); margin-bottom: 2rem; font-weight: 300; }
+.form { display: flex; flex-direction: column; gap: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--mid);
+}
+.field input, .field select, .field textarea {
+  background: var(--cream); border: 1.5px solid var(--stone); border-radius: 2px;
+  color: var(--ink); font-family: var(--sans); font-size: 0.9rem;
+  padding: 11px 14px; outline: none; width: 100%; appearance: none; -webkit-appearance: none;
+  transition: border-color 0.18s;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--amber); }
+.field input::placeholder, .field textarea::placeholder { color: #bbb; }
+.field select { cursor: pointer; }
+.field textarea { resize: vertical; min-height: 90px; }
+.field-note { font-size: 0.72rem; color: var(--mid); margin-top: 0.2rem; }
+
+.divider { border: none; border-top: 1px solid var(--stone); margin: 0.4rem 0; }
+
+.submit-row { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.btn-submit {
+  font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.05em; color: #fff; background: var(--amber);
+  border: none; border-radius: 2px; padding: 13px 28px;
+  cursor: pointer; transition: background 0.18s, transform 0.15s;
+}
+.btn-submit:hover { background: var(--amber-d); transform: translateY(-1px); }
+.submit-note { font-size: 0.73rem; color: var(--mid); line-height: 1.5; }
+
+.success {
+  display: none; flex-direction: column; align-items: center;
+  text-align: center; padding: 2rem 1rem;
+}
+.success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.success-title { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.7rem; }
+.success-body { font-size: 0.9rem; color: var(--mid); line-height: 1.7; font-weight: 300; }
+
+footer {
+  background: var(--ink); border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 1.8rem 3rem; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-brand { font-family: var(--serif); font-size: 0.95rem; color: rgba(240,237,234,0.5); }
+.footer-brand strong { color: #fff; }
+.footer-right { font-size: 0.7rem; color: rgba(240,237,234,0.25); }
+
+@media (max-width: 800px) {
+  nav { padding: 0 1.5rem; }
+  .hero-strip { padding: 3rem 1.5rem 2.5rem; }
+  .benefits { padding: 1.5rem; }
+  .benefits-inner { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .page { grid-template-columns: 1fr; padding: 3rem 1.5rem 4rem; gap: 2.5rem; }
+  .left { position: static; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 1.5rem; flex-direction: column; }
+}
+@media (max-width: 500px) {
+  .benefits-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="klienrock-logistics.html">← Back to main site</a>
+  <a class="nav-wordmark" href="klienrock-logistics.html">Klienrock</a>
+  <span class="nav-tag">Driver Registration</span>
+</nav>
+
+<div class="hero-strip">
+  <div class="hero-inner">
+    <div class="eyebrow">For Lorry Owner-Drivers</div>
+    <h1 class="page-title">Steady work. <em>Formal contract.</em><br />No more chasing loads.</h1>
+    <p class="page-desc">Register your interest now. When Klienrock goes operational on the Thalassery–Kannur corridor, you'll be first in line for contracted industrial freight work.</p>
+  </div>
+</div>
+
+<div class="benefits">
+  <div class="benefits-inner">
+    <div class="benefit">
+      <div class="benefit-head">Steady loads</div>
+      <div class="benefit-body">Regular industrial trips — no empty weeks waiting for word-of-mouth work.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-head">Written contract</div>
+      <div class="benefit-body">A formal Owner-Driver Agreement. Your work is on paper, not on trust alone.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-head">Fixed payment</div>
+      <div class="benefit-body">Agreed rates per trip. No negotiating every time, no chasing payment.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-head">We handle clients</div>
+      <div class="benefit-body">You drive. Klienrock manages the factory side — pickups, paperwork, issues.</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="left">
+    <div class="section-label">What to expect</div>
+    <h2 class="left-title">It starts with a conversation.</h2>
+    <p class="left-body">
+      This form takes two minutes. Once you submit, Our team will call or WhatsApp you to understand your lorry, your routes, and whether Klienrock is the right fit.
+    </p>
+    <p class="left-body">
+      Klienrock is pre-operational. Registering now means no commitment — just first priority when loads start moving.
+    </p>
+    <div class="what-happens">
+      <div class="wh-title">What happens next</div>
+      <div class="wh-steps">
+        <div class="wh-step">
+          <div class="wh-num">1.</div>
+          <div class="wh-text">You submit this form with your lorry details.</div>
+        </div>
+        <div class="wh-step">
+          <div class="wh-num">2.</div>
+          <div class="wh-text">Our team will reach out within 48 hours for a quick chat.</div>
+        </div>
+        <div class="wh-step">
+          <div class="wh-num">3.</div>
+          <div class="wh-text">We confirm your routes, lorry type, and availability.</div>
+        </div>
+        <div class="wh-step">
+          <div class="wh-num">4.</div>
+          <div class="wh-text">When operations start, we sign the Owner-Driver Agreement and you get first assignments.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="form-card">
+      <div class="form-card-title">Driver Registration</div>
+      <div class="form-card-sub">All fields marked * are required.</div>
+
+      <div class="form" id="driverForm">
+        <div class="form-row">
+          <div class="field">
+            <label>Your Name *</label>
+            <input type="text" id="name" placeholder="Full name" required />
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Your town / area *</label>
+            <input type="text" id="location" placeholder="e.g. Thalassery, Kannur, Kuthuparamba" required />
+          </div>
+          <div class="field">
+            <label>Preferred contact method *</label>
+            <select id="contactPref">
+              <option value="" disabled selected>Select</option>
+              <option>WhatsApp</option>
+              <option>Phone Call</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="form-row">
+          <div class="field">
+            <label>Lorry type / size *</label>
+            <select id="lorryType">
+              <option value="" disabled selected>Select</option>
+              <option>Mini truck / Tata Ace</option>
+              <option>Medium (407 / 14-ft)</option>
+              <option>Large (22-ft / full lorry)</option>
+              <option>More than one lorry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Number of lorries you own</label>
+            <select id="lorryCount">
+              <option value="" disabled selected>Select</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3 or more</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Vehicle Registration Number</label>
+          <input type="text" id="regNum" placeholder="e.g. KL 13 AB 1234" />
+          <span class="field-note">Optional at this stage. Will be needed before contract is signed.</span>
+        </div>
+
+        <div class="field">
+          <label>Routes you usually operate on *</label>
+          <input type="text" id="routes" placeholder="e.g. Thalassery–Kannur, Kannur–Kozhikode" required />
+        </div>
+
+        <div class="field">
+          <label>Are you currently getting regular work?</label>
+          <select id="currentWork">
+            <option value="" disabled selected>Select</option>
+            <option>Yes, regularly</option>
+            <option>Sometimes — work is unpredictable</option>
+            <option>Rarely — I'm looking for more work</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Anything else</label>
+          <textarea id="notes" placeholder="Type of goods you prefer, availability, anything we should know…"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Submit Registration</button>
+          <p class="submit-note">We'll call or WhatsApp within 48 hours.<br />No commitment. No spam.</p>
+        </div>
+      </div>
+
+      <div class="success" id="successMsg">
+        <div class="success-icon">✓</div>
+        <div class="success-title">You're on the list.</div>
+        <p class="success-body">Thank you. Our team will reach out within 48 hours on WhatsApp or by call. When the corridor goes live, you'll be among the first drivers we contact for an agreement.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand"><strong>Klienrock</strong> Logistics · Thalassery, Kerala</div>
+  <div class="footer-right">Pre-operational · © 2025 Klienrock Enterprise Group</div>
+</footer>
+
+<script>
+function handleSubmit() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const location = document.getElementById('location').value.trim();
+  const contactPref = document.getElementById('contactPref').value;
+  const lorryType = document.getElementById('lorryType').value;
+  const routes = document.getElementById('routes').value.trim();
+
+  if (!name || !phone || !location || !contactPref || !lorryType || !routes) {
+    alert('Please fill in all required fields (marked *).');
+    return;
+  }
+
+  document.getElementById('driverForm').style.display = 'none';
+  const s = document.getElementById('successMsg');
+  s.style.display = 'flex';
+}
+</script>
+</body>
+</html>

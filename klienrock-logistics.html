@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Klienrock Logistics — Industrial Freight, Thalassery–Kannur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:   #F0EDEA;
+  --stone:   #E2DDD8;
+  --ink:     #1A1A18;
+  --ink-2:   #2E2D2A;
+  --mid:     #6B6860;
+  --amber:   #C8922A;
+  --amber-d: #A87320;
+  --serif:   'DM Serif Display', serif;
+  --sans:    'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--cream);
+  border-bottom: 1px solid var(--stone);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 60px;
+}
+.nav-left {
+  display: flex; align-items: baseline; gap: 0.6rem;
+}
+.nav-wordmark {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.nav-div {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mid);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.18s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--amber);
+  border: none; border-radius: 2px;
+  padding: 9px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s;
+}
+.nav-cta:hover { background: var(--amber-d); }
+
+/* ── HERO ── */
+#hero {
+  padding: 7rem 3rem 5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+}
+.hero-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.4rem;
+}
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 1.6rem;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+.hero-body {
+  font-size: 1.05rem;
+  color: var(--mid);
+  line-height: 1.75;
+  font-weight: 300;
+  max-width: 400px;
+  margin-bottom: 2.4rem;
+}
+.hero-actions {
+  display: flex; gap: 0.9rem; flex-wrap: wrap;
+}
+.btn-fill {
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em;
+  color: #fff; background: var(--amber);
+  border: none; border-radius: 2px;
+  padding: 13px 26px; cursor: pointer; text-decoration: none;
+  transition: background 0.18s, transform 0.15s;
+}
+.btn-fill:hover { background: var(--amber-d); transform: translateY(-1px); }
+.btn-outline {
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em;
+  color: var(--ink); background: transparent;
+  border: 1.5px solid var(--stone);
+  border-radius: 2px;
+  padding: 13px 26px; cursor: pointer; text-decoration: none;
+  transition: border-color 0.18s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--mid); transform: translateY(-1px); }
+
+/* hero right: corridor card */
+.hero-right { padding-bottom: 0.5rem; }
+.corridor-card {
+  background: var(--ink);
+  border-radius: 4px;
+  padding: 2.2rem 2rem;
+  color: #fff;
+}
+.corridor-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.6rem;
+}
+.corridor-route {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 1.8rem;
+}
+.corridor-city {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.corridor-line-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  position: relative;
+  height: 2px;
+}
+.corridor-line-track {
+  width: 100%; height: 2px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.corridor-line-track::after {
+  content: '';
+  position: absolute; top: 0; left: -60%;
+  width: 60%; height: 100%;
+  background: linear-gradient(to right, transparent, var(--amber), transparent);
+  animation: roadRun 2.4s ease-in-out infinite;
+}
+@keyframes roadRun {
+  0%   { left: -60%; }
+  100% { left: 110%; }
+}
+.corridor-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+.corridor-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.cstat {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 3px;
+  padding: 1rem 0.9rem;
+}
+.cstat-num {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  color: var(--amber);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.cstat-label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ── SECTION SHARED ── */
+.section { padding: 6rem 3rem; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.8rem;
+}
+.sh2 {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 1.12;
+  margin-bottom: 1.2rem;
+}
+.sh2 em { font-style: italic; color: var(--amber); }
+.section-rule {
+  border: none; border-top: 1px solid var(--stone);
+  margin: 1.5rem 0 3.5rem;
+}
+
+/* ── PROBLEM / FIX (two-col) ── */
+#problem { background: var(--ink); color: var(--cream); }
+#problem .eyebrow { color: var(--amber); }
+#problem .sh2 { color: var(--cream); }
+#problem .section-rule { border-color: rgba(255,255,255,0.08); }
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1fr 3px 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+.pf-divider {
+  width: 1px;
+  background: rgba(255,255,255,0.08);
+  align-self: stretch;
+  margin: 0 auto;
+}
+.pf-col-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--cream);
+  margin-bottom: 1.4rem;
+}
+.pf-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.pf-list li {
+  display: flex; gap: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(240,237,234,0.6);
+  font-weight: 300;
+}
+.pf-list li::before {
+  content: '';
+  display: block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  flex-shrink: 0;
+  margin-top: 0.52em;
+}
+#problem .pf-col-title.fix { color: var(--amber); }
+
+/* ── HOW IT WORKS ── */
+#how { background: var(--cream); }
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--stone);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.how-step {
+  background: var(--cream);
+  padding: 2.4rem 2rem;
+}
+.step-marker {
+  font-family: var(--serif);
+  font-size: 3rem;
+  color: var(--stone);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.step-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin-bottom: 0.7rem;
+  color: var(--ink);
+}
+.step-body {
+  font-size: 0.86rem;
+  color: var(--mid);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* ── TWO AUDIENCES ── */
+#for {
+  background: var(--stone);
+  padding: 6rem 3rem;
+}
+.for-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.for-card {
+  background: var(--cream);
+  border-radius: 4px;
+  padding: 2.8rem 2.4rem;
+}
+.for-card.drivers { border-top: 3px solid var(--amber); }
+.for-card.factories { border-top: 3px solid var(--ink); }
+.for-audience {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 0.7rem;
+}
+.for-title {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  color: var(--ink);
+}
+.for-body {
+  font-size: 0.9rem;
+  color: var(--mid);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 1.8rem;
+}
+.for-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.for-list li {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  display: flex; gap: 0.7rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.for-list li::before {
+  content: '✓';
+  color: var(--amber);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── STATUS ── */
+#status { background: var(--cream); }
+.status-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.status-body {
+  font-size: 0.95rem;
+  color: var(--mid);
+  line-height: 1.8;
+  font-weight: 300;
+}
+.status-body p + p { margin-top: 1rem; }
+.milestone-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0;
+}
+.milestone {
+  display: flex; gap: 1.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--stone);
+  align-items: flex-start;
+}
+.milestone:first-child { padding-top: 0; }
+.m-dot-col {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 0.25rem;
+}
+.m-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.m-dot.done { background: var(--amber); }
+.m-dot.next { background: transparent; border: 2px solid var(--amber); }
+.m-dot.future { background: transparent; border: 2px solid var(--stone); }
+.m-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.m-sub {
+  font-size: 0.75rem;
+  color: var(--mid);
+  margin-top: 0.2rem;
+}
+.m-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+.m-tag.done { background: rgba(200,146,42,0.12); color: var(--amber); }
+.m-tag.next { background: rgba(200,146,42,0.07); color: var(--amber); border: 1px solid rgba(200,146,42,0.2); }
+.m-tag.future { background: var(--stone); color: var(--mid); }
+
+/* ── CONTACT ── */
+#contact { background: var(--ink); color: var(--cream); }
+#contact .eyebrow { color: var(--amber); }
+#contact .section-rule { border-color: rgba(255,255,255,0.08); }
+#contact .sh2 { color: var(--cream); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.contact-desc {
+  font-size: 0.95rem;
+  color: rgba(240,237,234,0.55);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+.contact-meta { display: flex; flex-direction: column; gap: 0.8rem; }
+.cm-row {
+  display: flex; gap: 1rem; font-size: 0.83rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-bottom: 0.8rem;
+}
+.cm-key { color: rgba(240,237,234,0.4); min-width: 80px; }
+.cm-val { color: var(--cream); }
+.cm-val a { color: var(--amber); text-decoration: none; }
+.form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240,237,234,0.4);
+}
+.field input, .field select, .field textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 11px 14px;
+  outline: none;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.18s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: rgba(200,146,42,0.5);
+}
+.field input::placeholder, .field textarea::placeholder {
+  color: rgba(240,237,234,0.25);
+}
+.field select option { background: var(--ink-2); }
+.field textarea { resize: vertical; min-height: 110px; }
+.form-note {
+  font-size: 0.73rem;
+  color: rgba(240,237,234,0.3);
+  line-height: 1.5;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #111110;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 2rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: rgba(240,237,234,0.5);
+}
+.footer-brand strong { color: var(--cream); }
+.footer-right {
+  font-size: 0.7rem;
+  color: rgba(240,237,234,0.25);
+  letter-spacing: 0.04em;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; gap: 2.5rem; }
+  .hero-body { max-width: none; }
+  .pf-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pf-divider { display: none; }
+  .how-steps { grid-template-columns: 1fr; }
+  .for-grid, .status-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .section { padding: 5rem 1.5rem; }
+  #for { padding: 5rem 1.5rem; }
+  #contact { padding: 5rem 1.5rem; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  footer { padding: 1.5rem; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corridor-line-track::after { animation: none; left: 50%; width: 30%; opacity: 0.4; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a class="nav-wordmark" href="#">Klienrock</a>
+    <span class="nav-div">Logistics</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Gap</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#for">For Drivers</a></li>
+    <li><a href="#status">Status</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <p class="hero-label">Goods Transport Agency · Kerala</p>
+    <h1 class="hero-h1">Freight that <em>shows up.</em><br />Every time.</h1>
+    <p class="hero-body">
+      Klienrock connects factories and industrial clients to contracted lorry owner-drivers — a reliable, accountable freight partner along the Thalassery–Kannur corridor.
+    </p>
+    <div class="hero-actions">
+      <a href="register-client.html" class="btn-fill">Register as a Client</a>
+      <a href="register-driver.html" class="btn-outline">I'm a Lorry Owner →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="corridor-card">
+      <div class="corridor-title">Pilot Corridor — North Kerala</div>
+      <div class="corridor-route">
+        <span class="corridor-city">Thalassery</span>
+        <div class="corridor-line-wrap">
+          <div class="corridor-dot"></div>
+          <div class="corridor-line-track"></div>
+          <div class="corridor-dot"></div>
+        </div>
+        <span class="corridor-city">Kannur</span>
+      </div>
+      <div class="corridor-stats">
+        <div class="cstat">
+          <div class="cstat-num">GTA</div>
+          <div class="cstat-label">Model — Licensing Pending</div>
+        </div>
+        <div class="cstat">
+          <div class="cstat-num">0 ₹</div>
+          <div class="cstat-label">Commission to Drivers</div>
+        </div>
+        <div class="cstat">
+          <div class="cstat-num">Planned</div>
+          <div class="cstat-label">Driver Agreements</div>
+        </div>
+        <div class="cstat">
+          <div class="cstat-num">Fixed</div>
+          <div class="cstat-label">Rates, No Daily Haggling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM / FIX -->
+<section id="problem" class="section">
+  <div class="wrap">
+    <div class="eyebrow">The Problem</div>
+    <h2 class="sh2">Industrial freight in Kerala<br />runs on <em>informal arrangements.</em></h2>
+    <hr class="section-rule" />
+    <div class="pf-grid">
+      <div>
+        <p class="pf-col-title">What factories deal with today</p>
+        <ul class="pf-list">
+          <li>No organized network — every shipment starts with asking around or calling a broker.</li>
+          <li>Drivers don't show up, or show up late, and there's nobody to hold accountable.</li>
+          <li>Rates change daily. The same route costs different amounts depending on who picks up.</li>
+          <li>Every job is a fresh negotiation. No relationship, no continuity, no planning.</li>
+          <li>Compliance paperwork — Lorry Receipts, GTA invoices — is left to the factory to chase.</li>
+        </ul>
+      </div>
+      <div class="pf-divider"></div>
+      <div>
+        <p class="pf-col-title fix">What Klienrock provides</p>
+        <ul class="pf-list">
+          <li>A contracted freight partner — one point of contact for all industrial shipments.</li>
+          <li>Drivers signed to formal agreements. When something goes wrong, we own it.</li>
+          <li>Rates fixed upfront in writing. No daily negotiation, no end-of-month surprises.</li>
+          <li>Ongoing service agreements — your freight calendar is planned, not improvised.</li>
+          <li>Full GTA documentation: Lorry Receipts, consignment notes, GST-compliant invoices.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section">
+  <div class="wrap">
+    <div class="eyebrow">How It Works</div>
+    <h2 class="sh2">Simple on both sides.</h2>
+    <hr class="section-rule" />
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-marker">1</div>
+        <div class="step-name">Klienrock contracts drivers</div>
+        <p class="step-body">We sign Owner-Driver Agreements with independent lorry owners across the Thalassery–Kannur corridor. They get steady, reliable work. We get guaranteed capacity.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-marker">2</div>
+        <div class="step-name">Factories sign freight agreements</div>
+        <p class="step-body">Industrial clients sign a service agreement with Klienrock. Fixed rates, defined routes, documented pickup schedules. No more calling around every time goods need to move.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-marker">3</div>
+        <div class="step-name">We manage the middle</div>
+        <p class="step-body">Klienrock coordinates the assignment, issues the Lorry Receipt, handles GTA compliance, and takes responsibility when anything goes wrong — so neither side has to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR FACTORIES + DRIVERS -->
+<section id="for">
+  <div class="wrap">
+    <div class="eyebrow">Who This Is For</div>
+    <h2 class="sh2">Two sides. One reliable network.</h2>
+    <hr class="section-rule" />
+    <div class="for-grid">
+      <div class="for-card factories">
+        <div class="for-audience">For Industrial Clients</div>
+        <div class="for-title">Factories and manufacturers who need freight to just work.</div>
+        <p class="for-body">If you're moving goods regularly along North Kerala's industrial corridor and spending time each week chasing trucks and arguing rates, Klienrock is built for you.</p>
+        <ul class="for-list">
+          <li>One contracted freight partner, not a new broker every week</li>
+          <li>Fixed rates per route agreed upfront in writing</li>
+          <li>Lorry Receipts and GTA invoices handled by us</li>
+          <li>We're accountable — not the driver, not a random middleman</li>
+          <li>Scalable to your shipment volume as operations grow</li>
+        </ul>
+        <a href="register-client.html" class="btn-fill">Register as a Client</a>
+      </div>
+      <div class="for-card drivers">
+        <div class="for-audience">For Lorry Owner-Drivers</div>
+        <div class="for-title">Truck owners who want steady work, not daily uncertainty.</div>
+        <p class="for-body">If you own a lorry and rely on word of mouth to find loads, Klienrock gives you a formal contract and a consistent pipeline of industrial freight.</p>
+        <ul class="for-list">
+          <li>Formal Owner-Driver Agreement — your work is on paper</li>
+          <li>Steady, predictable industrial loads — no empty days</li>
+          <li>Fixed payment terms, no chasing clients for money</li>
+          <li>We handle client relations — you focus on driving</li>
+          <li>First movers get priority route assignments</li>
+        </ul>
+        <a href="register-driver.html" class="btn-outline">Join as a Driver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT STATUS -->
+<section id="status" class="section">
+  <div class="wrap">
+    <div class="eyebrow">Current Status</div>
+    <h2 class="sh2">Where we are, honestly.</h2>
+    <hr class="section-rule" />
+    <div class="status-grid">
+      <div>
+        <div class="status-body">
+          <p>Klienrock isn't operational yet. Registration, GTA licensing, and all required compliances will be completed before any commercial operations begin. That's not a disclaimer — it's the plan.</p>
+          <p>The business model, regulatory framework, driver contracting structure, and client agreement templates are done. The Thalassery–Kannur corridor has been mapped. The next phase is registration and the first round of driver and client outreach.</p>
+          <p>If you're a lorry owner or a factory manager in North Kerala who wants to be first in line when operations start, getting in touch now means we come to you first.</p>
+        </div>
+      </div>
+      <div>
+        <ul class="milestone-list">
+          <li class="milestone">
+            <div class="m-dot-col"><div class="m-dot done"></div></div>
+            <div>
+              <div class="m-label">Business model & regulatory research</div>
+              <div class="m-sub">GTA licensing, GST, driver contract frameworks</div>
+            </div>
+            <span class="m-tag done">Done</span>
+          </li>
+          <li class="milestone">
+            <div class="m-dot-col"><div class="m-dot done"></div></div>
+            <div>
+              <div class="m-label">Corridor mapping & market research</div>
+              <div class="m-sub">Thalassery–Kannur industrial client identification</div>
+            </div>
+            <span class="m-tag done">Done</span>
+          </li>
+          <li class="milestone">
+            <div class="m-dot-col"><div class="m-dot done"></div></div>
+            <div>
+              <div class="m-label">Contract templates drafted</div>
+              <div class="m-sub">Owner-Driver Agreements, client service agreements</div>
+            </div>
+            <span class="m-tag done">Done</span>
+          </li>
+          <li class="milestone">
+            <div class="m-dot-col"><div class="m-dot next"></div></div>
+            <div>
+              <div class="m-label">Company registration & GTA licence</div>
+              <div class="m-sub">Entity registration, GST enrolment, GTA licensing</div>
+            </div>
+            <span class="m-tag next">Next</span>
+          </li>
+          <li class="milestone">
+            <div class="m-dot-col"><div class="m-dot future"></div></div>
+            <div>
+              <div class="m-label">First driver contracts signed</div>
+              <div class="m-sub">Outreach to KILOA-connected owner-drivers</div>
+            </div>
+            <span class="m-tag future">Upcoming</span>
+          </li>
+          <li class="milestone">
+            <div class="m-dot-col"><div class="m-dot future"></div></div>
+            <div>
+              <div class="m-label">First industrial client agreement</div>
+              <div class="m-sub">Revenue begins. Model is proven.</div>
+            </div>
+            <span class="m-tag future">Upcoming</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="eyebrow">Get In Touch</div>
+    <h2 class="sh2">Factories. Drivers. Investors.</h2>
+    <hr class="section-rule" />
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">Whether you're a factory manager with freight that needs organizing, a lorry owner looking for steady contracted work, or an investor interested in India's industrial logistics gap — we want to hear from you.</p>
+        <div class="contact-meta">
+          <div class="cm-row"><span class="cm-key">Company</span><span class="cm-val">Klienrock Enterprise Group</span></div>
+          <div class="cm-row"><span class="cm-key">Division</span><span class="cm-val">Industrial Logistics (GTA)</span></div>
+          <div class="cm-row"><span class="cm-key">Base</span><span class="cm-val">Thalassery, Kerala, India</span></div>
+          <div class="cm-row"><span class="cm-key">Corridor</span><span class="cm-val">Thalassery – Kannur</span></div>
+          <div class="cm-row"><span class="cm-key">Email</span><span class="cm-val"><a href="mailto:anaghviswanath25@gmail.com">anaghviswanath25@gmail.com</a></span></div>
+        </div>
+      </div>
+      <div>
+        <div class="form">
+          <div class="form-row-2">
+            <div class="field">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label>I am a…</label>
+            <select>
+              <option value="" disabled selected>Select</option>
+              <option>Factory / Industrial Client</option>
+              <option>Lorry Owner-Driver</option>
+              <option>Investor / Partner</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your freight needs, fleet, or interest…"></textarea>
+          </div>
+          <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <button class="btn-fill" onclick="this.textContent='Sent ✓'; this.style.background='#2E2D2A'; this.disabled=true;">Send Message</button>
+            <p class="form-note">We respond within 48 hours. No spam, ever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><strong>Klienrock</strong> Logistics · Thalassery, Kerala</div>
+  <div class="footer-right">Pre-operational · GTA model · © 2025 Klienrock Enterprise Group</div>
+</footer>
+
+</body>
+</html>
