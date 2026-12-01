@@ -246,26 +246,30 @@ footer {
       <div class="form-card-title">Driver Registration</div>
       <div class="form-card-sub">All fields marked * are required.</div>
 
-      <div class="form" id="driverForm">
+      <form class="form" id="driverForm" name="driver-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="driver-registration" />
+        <p style="display:none">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
         <div class="form-row">
           <div class="field">
-            <label>Your Name *</label>
-            <input type="text" id="name" placeholder="Full name" required />
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" name="name" placeholder="Full name" required />
           </div>
           <div class="field">
-            <label>Phone / WhatsApp *</label>
-            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+            <label for="phone">Phone / WhatsApp *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
           </div>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label>Your town / area *</label>
-            <input type="text" id="location" placeholder="e.g. Thalassery, Kannur, Kuthuparamba" required />
+            <label for="location">Your town / area *</label>
+            <input type="text" id="location" name="location" placeholder="e.g. Thalassery, Kannur, Kuthuparamba" required />
           </div>
           <div class="field">
-            <label>Preferred contact method *</label>
-            <select id="contactPref">
+            <label for="contactPref">Preferred contact method *</label>
+            <select id="contactPref" name="contact_preference" required>
               <option value="" disabled selected>Select</option>
               <option>WhatsApp</option>
               <option>Phone Call</option>
@@ -277,8 +281,8 @@ footer {
 
         <div class="form-row">
           <div class="field">
-            <label>Lorry type / size *</label>
-            <select id="lorryType">
+            <label for="lorryType">Lorry type / size *</label>
+            <select id="lorryType" name="lorry_type" required>
               <option value="" disabled selected>Select</option>
               <option>Mini truck / Tata Ace</option>
               <option>Medium (407 / 14-ft)</option>
@@ -287,8 +291,8 @@ footer {
             </select>
           </div>
           <div class="field">
-            <label>Number of lorries you own</label>
-            <select id="lorryCount">
+            <label for="lorryCount">Number of lorries you own</label>
+            <select id="lorryCount" name="lorry_count">
               <option value="" disabled selected>Select</option>
               <option>1</option>
               <option>2</option>
@@ -298,19 +302,19 @@ footer {
         </div>
 
         <div class="field">
-          <label>Vehicle Registration Number</label>
-          <input type="text" id="regNum" placeholder="e.g. KL 13 AB 1234" />
+          <label for="regNum">Vehicle Registration Number</label>
+          <input type="text" id="regNum" name="vehicle_registration_number" placeholder="e.g. KL 13 AB 1234" />
           <span class="field-note">Optional at this stage. Will be needed before contract is signed.</span>
         </div>
 
         <div class="field">
-          <label>Routes you usually operate on *</label>
-          <input type="text" id="routes" placeholder="e.g. Thalassery–Kannur, Kannur–Kozhikode" required />
+          <label for="routes">Routes you usually operate on *</label>
+          <input type="text" id="routes" name="routes" placeholder="e.g. Thalassery–Kannur, Kannur–Kozhikode" required />
         </div>
 
         <div class="field">
-          <label>Are you currently getting regular work?</label>
-          <select id="currentWork">
+          <label for="currentWork">Are you currently getting regular work?</label>
+          <select id="currentWork" name="current_work">
             <option value="" disabled selected>Select</option>
             <option>Yes, regularly</option>
             <option>Sometimes — work is unpredictable</option>
@@ -319,15 +323,15 @@ footer {
         </div>
 
         <div class="field">
-          <label>Anything else</label>
-          <textarea id="notes" placeholder="Type of goods you prefer, availability, anything we should know…"></textarea>
+          <label for="notes">Anything else</label>
+          <textarea id="notes" name="notes" placeholder="Type of goods you prefer, availability, anything we should know…"></textarea>
         </div>
 
         <div class="submit-row">
-          <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">Submit Registration</button>
+          <button class="btn-submit" id="submitBtn" type="submit">Submit Registration</button>
           <p class="submit-note">We'll call or WhatsApp within 48 hours.<br />No commitment. No spam.</p>
         </div>
-      </div>
+      </form>
 
       <div class="success" id="successMsg">
         <div class="success-icon">✓</div>
@@ -344,23 +348,39 @@ footer {
 </footer>
 
 <script>
-function handleSubmit() {
-  const name = document.getElementById('name').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const location = document.getElementById('location').value.trim();
-  const contactPref = document.getElementById('contactPref').value;
-  const lorryType = document.getElementById('lorryType').value;
-  const routes = document.getElementById('routes').value.trim();
+const driverForm = document.getElementById('driverForm');
+const submitBtn = document.getElementById('submitBtn');
 
-  if (!name || !phone || !location || !contactPref || !lorryType || !routes) {
-    alert('Please fill in all required fields (marked *).');
+driverForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!driverForm.checkValidity()) {
+    driverForm.reportValidity();
     return;
   }
 
-  document.getElementById('driverForm').style.display = 'none';
-  const s = document.getElementById('successMsg');
-  s.style.display = 'flex';
-}
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(driverForm)).toString(),
+    });
+
+    if (!response.ok) {
+      throw new Error('Submission failed');
+    }
+
+    driverForm.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'flex';
+  } catch (error) {
+    alert('Sorry, the registration could not be submitted. Please try again.');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit Registration';
+  }
+});
 </script>
 </body>
 </html>

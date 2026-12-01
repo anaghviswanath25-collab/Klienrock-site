@@ -806,24 +806,28 @@ footer {
         </div>
       </div>
       <div>
-        <div class="form">
+        <form class="form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact" />
+          <p style="display:none">
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
           <div class="form-row-2">
             <div class="field">
-              <label>Name</label>
-              <input type="text" placeholder="Your name" autocomplete="name" />
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Your name" autocomplete="name" required />
             </div>
             <div class="field">
-              <label>Phone / WhatsApp</label>
-              <input type="tel" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+              <label for="contactPhone">Phone / WhatsApp</label>
+              <input type="tel" id="contactPhone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" required />
             </div>
           </div>
           <div class="field">
-            <label>Email</label>
-            <input type="email" placeholder="your@email.com" autocomplete="email" />
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="email" placeholder="your@email.com" autocomplete="email" />
           </div>
           <div class="field">
-            <label>I am a…</label>
-            <select>
+            <label for="contactType">I am a…</label>
+            <select id="contactType" name="interest_type" required>
               <option value="" disabled selected>Select</option>
               <option>Factory / Industrial Client</option>
               <option>Lorry Owner-Driver</option>
@@ -832,14 +836,14 @@ footer {
             </select>
           </div>
           <div class="field">
-            <label>Message</label>
-            <textarea placeholder="Tell us about your freight needs, fleet, or interest…"></textarea>
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" placeholder="Tell us about your freight needs, fleet, or interest…" required></textarea>
           </div>
           <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
-            <button class="btn-fill" onclick="this.textContent='Sent ✓'; this.style.background='#2E2D2A'; this.disabled=true;">Send Message</button>
+            <button class="btn-fill" id="contactSubmitBtn" type="submit">Send Message</button>
             <p class="form-note">We respond within 48 hours. No spam, ever.</p>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   </div>
@@ -851,5 +855,41 @@ footer {
   <div class="footer-right">Pre-operational · GTA model · © 2025 Klienrock Enterprise Group</div>
 </footer>
 
+<script>
+const contactForm = document.getElementById('contactForm');
+const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+
+contactForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!contactForm.checkValidity()) {
+    contactForm.reportValidity();
+    return;
+  }
+
+  contactSubmitBtn.disabled = true;
+  contactSubmitBtn.textContent = 'Sending...';
+
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(contactForm)).toString(),
+    });
+
+    if (!response.ok) {
+      throw new Error('Submission failed');
+    }
+
+    contactForm.reset();
+    contactSubmitBtn.textContent = 'Sent';
+    contactSubmitBtn.style.background = '#2E2D2A';
+  } catch (error) {
+    alert('Sorry, the message could not be submitted. Please try again.');
+    contactSubmitBtn.disabled = false;
+    contactSubmitBtn.textContent = 'Send Message';
+  }
+});
+</script>
 </body>
 </html>
